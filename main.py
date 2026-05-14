@@ -1,17 +1,27 @@
-import mimo
+import argparse
+from pathlib import Path
 import numpy as np
+import mimo
+import test
+
+
+def input_test():
+    pass
 
 if __name__ == "__main__":
-    H = np.array([[4.24264069, 9.19238816, 8.48528137],
-                  [0.        , 2.12132034, 2.82842712],
-                  [6.        , 8.        , 0.        ]])
-    Y = np.array([[1], [2], [3]])
+    parser = argparse.ArgumentParser(description="Test case")
+    parser.add_argument("start", type=int, help="start file number_id")
+    parser.add_argument("end", type=int, help="end file number_id")
+    args = parser.parse_args()
+    print(f"--- Process from test {args.start} to {args.end} ---")
     
-    q,r,x = mimo.test(H, Y)
-    Q, R = np.round(mimo.qrDecomposition(H), 8)
-    X = np.round(mimo.back_substitution(H, Y), 8)
-    mimo.print_compare(Q, q, "Q (Custom)", "Q (Numpy)")
-    mimo.print_compare(R, r, "R (Custom)", "R (Numpy)")
-    mimo.print_compare(X, x, "X (Custom)", "X (Numpy)")
+    for i in range(args.start, args.end + 1):
+        input_path = Path(f"test/input/H_{i}.txt")
+        
+        if not input_path.exists():
+            print(f"Test {i}: Not found file")
+            continue
+            
+        print(f"Process Test {i}...")
     
    
